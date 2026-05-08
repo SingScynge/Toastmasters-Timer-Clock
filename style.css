@@ -1,0 +1,371 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #333;
+  transition: background-color 0.5s ease;
+}
+
+body.bg-green {
+  background: #4caf50;
+}
+
+body.bg-yellow {
+  background: #ffc107;
+}
+
+body.bg-red {
+  background: #f44336;
+}
+
+body.bg-overtime {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { background: #f44336; }
+  51%, 100% { background: #d32f2f; }
+}
+
+.container {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 95%;
+  max-width: 950px;
+}
+
+h1 {
+  text-align: center;
+  color: #1976d2;
+  margin-bottom: 25px;
+  font-size: 32px;
+}
+
+h3 {
+  color: #555;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* 演讲类型选择器 */
+.speech-type-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.speech-type-selector label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.speech-type-selector select {
+  padding: 10px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  background: white;
+}
+
+.speech-type-selector select:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+/* 自定义设置 */
+.custom-settings {
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.custom-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.custom-item label {
+  font-size: 14px;
+  color: #666;
+}
+
+.custom-item input {
+  width: 80px;
+  padding: 8px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.custom-item input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+/* 计时器显示 */
+.timer-display {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#time {
+  font-size: 96px;
+  font-weight: bold;
+  color: #333;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+#currentSpeaker {
+  font-size: 24px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 信号灯 */
+.traffic-lights {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.light {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.light.active {
+  box-shadow: 0 0 30px currentColor, inset 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.light.green.active {
+  background: #4caf50;
+  color: #4caf50;
+}
+
+.light.yellow.active {
+  background: #ffc107;
+  color: #ffc107;
+}
+
+.light.red.active {
+  background: #f44336;
+  color: #f44336;
+}
+
+/* 控制按钮 */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #4caf50;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #45a049;
+}
+
+.btn-secondary {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #d0d0d0;
+}
+
+.btn-info {
+  background: #2196f3;
+  color: white;
+}
+
+.btn-info:hover:not(:disabled) {
+  background: #1976d2;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn-danger {
+  background: #f44336;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #d32f2f;
+}
+
+/* 演讲者管理 */
+.speaker-management {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.add-speaker {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.add-speaker input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.add-speaker input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.speaker-list {
+  list-style: none;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.speaker-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.speaker-item.current {
+  border-color: #1976d2;
+  background: #e3f2fd;
+  font-weight: 600;
+}
+
+.speaker-item .speaker-name {
+  flex: 1;
+}
+
+.speaker-item .delete-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.speaker-item .delete-btn:hover {
+  background: #d32f2f;
+}
+
+/* 计时记录 */
+.records {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#recordsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+#recordsTable th {
+  background: #1976d2;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+#recordsTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+#recordsTable tbody tr:hover {
+  background: #f5f5f5;
+}
+
+#recordsTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.on-time {
+  background: #4caf50;
+  color: white;
+}
+
+.status-badge.overtime {
+  background: #f44336;
+  color: white;
+}

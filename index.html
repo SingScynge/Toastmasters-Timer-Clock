@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toastmasters 时间官计时器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎤 Toastmasters 时间官计时器</h1>
+
+    <!-- 演讲类型选择 -->
+    <div class="speech-type-selector">
+      <label>演讲类型：</label>
+      <select id="speechType">
+        <option value="tableTopics">即兴演讲 (1-2分钟)</option>
+        <option value="prepared" selected>备稿演讲 (5-7分钟)</option>
+        <option value="evaluation">评论演讲 (2-3分钟)</option>
+        <option value="custom">自定义时长</option>
+      </select>
+    </div>
+
+    <!-- 自定义时长设置 -->
+    <div class="custom-settings" id="customSettings" style="display: none;">
+      <div class="custom-item">
+        <label>绿灯时间（秒）：</label>
+        <input type="number" id="customGreen" value="60" min="1">
+      </div>
+      <div class="custom-item">
+        <label>黄灯时间（秒）：</label>
+        <input type="number" id="customYellow" value="90" min="1">
+      </div>
+      <div class="custom-item">
+        <label>红灯时间（秒）：</label>
+        <input type="number" id="customRed" value="120" min="1">
+      </div>
+    </div>
+
+    <!-- 计时器显示 -->
+    <div class="timer-display">
+      <div id="time">00:00</div>
+      <div id="currentSpeaker">等待开始</div>
+    </div>
+
+    <!-- 信号灯 -->
+    <div class="traffic-lights">
+      <div class="light green" id="greenLight"></div>
+      <div class="light yellow" id="yellowLight"></div>
+      <div class="light red" id="redLight"></div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button id="startBtn" class="btn btn-primary">开始</button>
+      <button id="pauseBtn" class="btn btn-secondary" disabled>暂停</button>
+      <button id="resetBtn" class="btn btn-secondary">重置</button>
+      <button id="nextBtn" class="btn btn-info">下一位</button>
+    </div>
+
+    <!-- 演讲者管理 -->
+    <div class="speaker-management">
+      <h3>演讲者名单</h3>
+      <div class="add-speaker">
+        <input type="text" id="speakerName" placeholder="输入演讲者姓名">
+        <button id="addSpeakerBtn" class="btn btn-small">添加</button>
+      </div>
+      <ul id="speakerList" class="speaker-list"></ul>
+    </div>
+
+    <!-- 计时记录 -->
+    <div class="records">
+      <h3>计时记录</h3>
+      <button id="clearRecordsBtn" class="btn btn-small btn-danger">清空记录</button>
+      <table id="recordsTable">
+        <thead>
+          <tr>
+            <th>演讲者</th>
+            <th>类型</th>
+            <th>开始时间</th>
+            <th>结束时间</th>
+            <th>用时</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
